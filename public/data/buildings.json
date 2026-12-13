@@ -1,0 +1,47 @@
+{
+ "note": "Sample buildings [VERIFY: real REM building list]",
+ "buildings": [
+  {
+   "id": "A",
+   "name": "REM Residence A",
+   "area": "Centar",
+   "city": "Skopje",
+   "floors": 12,
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "image": "/assets/images/tower-night-mono.webp"
+  },
+  {
+   "id": "B",
+   "name": "REM Residence B",
+   "area": "Lakeside",
+   "city": "Ohrid",
+   "floors": 6,
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "image": "/assets/images/tower-night-mono.webp"
+  },
+  {
+   "id": "C",
+   "name": "REM Residence C",
+   "area": "Aerodrom",
+   "city": "Skopje",
+   "floors": 16,
+   "columns": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "image": "/assets/images/tower-night-mono.webp"
+  }
+ ]
+}
