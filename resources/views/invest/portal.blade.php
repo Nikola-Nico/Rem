@@ -153,7 +153,7 @@
       </div>
     </section>
   </main>
-  <footer class="foot"><div class="wrap foot__in"><span class="foot__brand"><img class="logo logo--foot" src="{{ asset('brand/rem-logo-navy.png') }}" alt="REM" width="943" height="366"><span>© {{ date('Y') }} REM Real Estate · REM Invest</span></span><span>{{ __('Private portal for invited investors.') }}</span></div></footer>
+  <footer class="foot"><div class="wrap foot__in"><span class="foot__brand"><img class="logo logo--foot" src="{{ asset('brand/rem-logo-navy.png') }}" alt="REM" width="943" height="366"><span>© {{ date('Y') }} REM Real Estate · REM Invest</span></span><a class="foot__credit" href="https://next.edu.mk" target="_blank" rel="noopener">{{ __('Project made at') }} <img src="{{ asset('brand/brainster-next-logo.svg') }}" alt="Brainster Next College" width="178" height="38" loading="lazy"></a><span>{{ __('Private portal for invited investors.') }}</span></div></footer>
   <div class="inv-alert" id="inv-alert" role="alert" hidden><b id="inv-alert-h">{{ __('Budget reached.') }}</b> <span id="inv-alert-t"></span><button type="button" class="x" id="inv-alert-x" aria-label="{{ __('Close') }}">×</button></div>
   <dialog class="inv-dlg" id="inv-dlg" aria-labelledby="inv-dlg-t"><form method="dialog"><button class="x" aria-label="{{ __('Close') }}">×</button></form><div id="inv-dlg-b"></div></dialog>
 @endsection

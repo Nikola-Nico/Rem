@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="public/brand/rem-logo-navy.png" alt="REM" height="64">
+</p>
+
 # REM: website, REM Invest and REM Admin (one Laravel app)
+
+**Source repository:** <https://github.com/Nikola-Nico/Rem>
 
 One Laravel app, one database, three parts:
 
@@ -15,7 +21,7 @@ The website links to REM Invest only quietly: "Investor login" in the footer and
 **Website enquiries.** Every "Book a call" request is saved and shown in REM Admin under *Website enquiries* (New → Contacted → Closed). The REM team is also emailed at `REM_INQUIRIES_TO` (default info@rem.mk), with reply-to set to the visitor. For an investor enquiry, *Create investor account* fills in the new-account form. "Reset sample data" never deletes enquiries.
 
 ## How the two sides work together
-- REM creates an account in Admin and gets a **one-time link** for the investor. The investor opens it, sets a password, and from then on signs in with email + password. A used, replaced or expired link stops working. The admin can make a new link at any time (Invite link / New password link). Only a hash of the link is stored.
+- REM creates an account in Admin and gets a **one-time link** for the investor. The investor opens it, sets a password, and from then on signs in with email + password. A used, replaced or expired link stops working. The admin can make a new link at any time (Email invite / Resend invite / Email new password link). Only a hash of the link is stored.
 - **Only REM sets the capital** (Add funds in Admin). The investor's capital field is read-only, and the server refuses changes from the investor.
 - An investor confirms a plan, so the money is **reserved** on the chosen projects. REM clicks **Approve plan** to lock it. REM **can't edit a confirmed plan**; it can only add funds, which the investor can plan as new money.
 - The investor can **Request a change** (with an optional note). REM then clicks **Release for plan change** (all money is free again) or **Keep locked**.
@@ -37,6 +43,15 @@ The public website is in English at `/…` and in Macedonian at `/mk/…`; the E
 - Script texts: `t()` in `resources/js/admin.js` and `resources/js/invest.js`, Macedonian in `lang/js/admin-mk.json` and `lang/js/invest-mk.json`.
 - The investor activity log is stored in English and shown in the portal's language (`App\Support\ActivityText`).
 - Emails to investors (invites, password links) are in English.
+
+## Documentation
+| Document | What's in it |
+|---|---|
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Setup and deployment: requirements, `.env`, server, updates, backups, go-live checklist |
+| [docs/DATABASE.md](docs/DATABASE.md) | Database schema: diagram, every table and column, how money moves |
+| [docs/ACCESS-CONTROL.md](docs/ACCESS-CONTROL.md) | Who can do what (public, investor, REM team), guards, rate limits, adding admins |
+| [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md) | Instructions for the REM team using REM Admin |
+| [docs/website/README.md](docs/website/README.md) | Website notes: pages, 3D building, data model, photo credits |
 
 ## Run locally
 ```bash
@@ -64,3 +79,8 @@ Run the tests with `php artisan test`.
 - In `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://your-domain`, `REM_DEMO=false` (hides "Reset sample data"), set `REM_ADMIN_PASSWORD`.
 - [VERIFY: real project list and returns]: everything in `DemoSeeder` and `config/rem.php` is demo data.
 - [MISSING: project descriptions and documents, privacy policy text]
+
+## Credits
+<a href="https://next.edu.mk"><img src="public/brand/brainster-next-logo.svg" alt="Brainster Next College" height="38"></a>
+
+This project was made at **[Brainster Next College](https://next.edu.mk)**. The Brainster Next credit and logo also appear in the footer of the website, REM Invest and REM Admin (`public/brand/brainster-next-logo*.svg`).

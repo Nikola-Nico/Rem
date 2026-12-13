@@ -157,3 +157,7 @@ button { cursor: pointer; }
 .logo--foot { height: 22px; }
 .logo--hero { height: 40px; margin-bottom: 1rem; opacity: 0.95; }
 .foot__brand { display: inline-flex; align-items: center; gap: 0.8rem; }
+
+/* Brainster Next College credit (required by the project brief) */
+.foot__credit { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; }
+.foot__credit img { height: 1.4rem; width: auto; }

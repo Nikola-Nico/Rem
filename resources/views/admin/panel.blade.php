@@ -80,6 +80,6 @@
       </table>
     </div>
   </main>
-  <footer class="foot"><div class="wrap foot__in"><span class="foot__brand"><img class="logo logo--foot" src="{{ asset('brand/rem-logo-navy.png') }}" alt="REM" width="943" height="366"><span>© {{ date('Y') }} REM Real Estate · REM Admin</span></span><span>{{ __('For the REM team only.') }}</span></div></footer>
+  <footer class="foot"><div class="wrap foot__in"><span class="foot__brand"><img class="logo logo--foot" src="{{ asset('brand/rem-logo-navy.png') }}" alt="REM" width="943" height="366"><span>© {{ date('Y') }} REM Real Estate · REM Admin</span></span><a class="foot__credit" href="https://next.edu.mk" target="_blank" rel="noopener">{{ __('Project made at') }} <img src="{{ asset('brand/brainster-next-logo.svg') }}" alt="Brainster Next College" width="178" height="38" loading="lazy"></a><span>{{ __('For the REM team only.') }}</span></div></footer>
   <div class="inv-alert" id="inv-alert" role="status" hidden><b id="inv-alert-h"></b> <span id="inv-alert-t"></span><button type="button" class="x" id="inv-alert-x" aria-label="{{ __('Close') }}">×</button></div>
 @endsection

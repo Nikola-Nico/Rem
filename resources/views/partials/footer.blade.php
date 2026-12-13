@@ -25,6 +25,7 @@
     </div>
     <div class="footer__bottom">
       <span>© {{ date('Y') }} REM Real Estate</span>
+      <a class="footer__credit" href="https://next.edu.mk" target="_blank" rel="noopener">{!! __('Project made at') !!} <img src="/brand/brainster-next-logo-white.svg" alt="Brainster Next College" width="178" height="38" loading="lazy"></a>
       <span><a href="{{ (app()->getLocale() === 'mk' ? route('invest.language', 'mk') : route('login')) }}" class="footer__invest">{!! __('Investor login') !!}</a> · <a href="{{ lurl('/privacy') }}">{!! __('Privacy') !!}</a> · <a href="{{ lurl('/terms') }}">{!! __('Terms') !!}</a> · <a href="{{ lurl('/cookies') }}">{!! __('Cookies') !!}</a></span>
     </div>
   </div>

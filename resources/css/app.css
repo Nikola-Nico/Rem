@@ -482,3 +482,8 @@ select option { background: #fff; color: var(--navy); }
 .card__abnb:hover, .card__abnb:focus-visible { border-color: var(--gold); background: #f3ead6; }
 .btn--abnb { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: #fff; border: 1px solid var(--line); color: var(--navy); }
 .btn--abnb:hover, .btn--abnb:focus-visible { border-color: var(--gold); background: #f3ead6; color: var(--navy); }
+
+/* Brainster Next College credit (required by the project brief) */
+.footer__credit { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; }
+.footer__credit img { height: 1.6rem; width: auto; opacity: 0.75; }
+.footer__credit:hover img { opacity: 1; }
