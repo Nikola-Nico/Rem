@@ -107,6 +107,7 @@ function paint() {
   }).join('') || `<tr><td colspan="7" class="muted">${t('No active projects.')}</td></tr>`;
   paintAccounts();
   paintEnquiries();
+  labelCells();
 }
 
 const planList = (inv) => `<ul class="pop__list">${Object.entries(inv.locked || {}).map(([cat, l]) => {
@@ -207,11 +208,21 @@ function planStatus(a) {
   return `<span class="adm-chip is-${s}">${LABEL[s]}</span>`;
 }
 const loginStatus = (a) => (a.hasPassword ? t('Password set') : a.inviteOpen ? t('Invited, link valid until {date}', { date: esc(a.inviteExpires) }) : t('Not invited yet'));
+// On phones the tables become stacked cards: each cell shows its column name (CSS: td::before).
+function labelCells() {
+  document.querySelectorAll('.adm-table').forEach((table) => {
+    const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => {
+      if (heads[i] && !td.hasAttribute('colspan')) td.dataset.label = heads[i];
+    }));
+  });
+}
 function paintAccounts() {
   $('#adm-accounts tbody').innerHTML = accounts().map((a) => `<tr data-acc="${esc(a.id)}">
       <td><b>${esc(a.name)}</b><small>${esc(a.email || '')}${a.phone ? ` · ${esc(a.phone)}` : ''}</small></td>
       <td>${esc(a.id)}<small class="adm-acc-st">${loginStatus(a)}</small></td><td class="num">${eur(a.capital)}</td><td>${planStatus(a)}</td>
       <td><div class="adm-actions"><button type="button" class="btn btn--ghost adm-sm" data-acc-act="funds">${t('Add funds')}</button><button type="button" class="btn btn--ghost adm-sm" data-acc-act="link">${t(a.hasPassword ? 'Email new password link' : a.inviteOpen ? 'Resend invite' : 'Email invite')}</button><button type="button" class="btn btn--ghost adm-sm" data-acc-act="remove">${t('Remove')}</button></div></td></tr>`).join('');
+  labelCells();
 }
 // The server emails the one-time link to the investor. The link is also shown
 // here once (the server keeps just a hash), in case it has to be sent another way.

@@ -103,3 +103,50 @@
 .adm-lang a[aria-current] { background: var(--navy, #0e1a2b); color: #f7f5f0; }
 .adm-top .top__in { gap: 1rem; }
 .adm-top .adm-lang { margin-left: auto; }
+
+/* ---------------------------------------------------------------- phones */
+.adm-plan, .adm-plan__h > *, .adm-acc__grid > * { min-width: 0; }
+.adm-plan__h dl { flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+.adm-plan__a { flex-wrap: wrap; }
+.adm-seg { max-width: 100%; overflow-x: auto; }
+.adm-seg button { white-space: nowrap; flex: none; }
+
+@media (max-width: 640px) {
+  .adm-top .top__in { flex-wrap: wrap; row-gap: 0.4rem; padding-block: 0.5rem; }
+  .adm-top .brand { flex: 1 1 100%; }
+  .adm-top .adm-lang { margin-left: 0; }
+  .adm-who { margin-left: auto; }
+  .adm-who > span { display: none; }
+  .adm-head { align-items: stretch; }
+  .adm-stats b { font-size: 1.3rem; }
+  .adm-seg { display: flex; }
+  .adm-plan { padding: 0.8rem; }
+  .adm-plan__h { grid-template-columns: minmax(0, 1fr) auto; }
+  .adm-plan__a .btn { flex: 1 1 auto; }
+  .adm-plan .adm-note { margin-inline: -0.8rem; }
+  .adm-enq__d { grid-template-columns: 1fr; }
+
+  /* tables become stacked cards; each cell shows its column name */
+  .adm-table-wrap { overflow: visible; background: none; border: 0; }
+  .adm-table, .adm-table tbody, .adm-table tr, .adm-table td { display: block; width: 100%; }
+  .adm-table thead { display: none; }
+  .adm-table tbody { display: grid; gap: 0.6rem; }
+  .adm-table tr { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 0.4rem 0.8rem; }
+  .adm-table td, .adm-table tr:last-child td { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); text-align: right; }
+  .adm-table td:last-child { border-bottom: 0; }
+  .adm-table td::before { content: attr(data-label); flex: none; text-align: left; font-size: var(--t-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-60); }
+  .adm-table td:not([data-label])::before, .adm-table td[data-label=""]::before { content: none; }
+  .adm-table tr td:first-child { display: block; text-align: left; }
+  .adm-table td:first-child::before { content: none; }
+  .adm-table td { flex-wrap: wrap; }
+  .adm-table td > small { flex: 1 0 100%; text-align: inherit; margin-top: -0.3rem; }
+  .adm-table td .adm-prog { margin-left: auto; }
+  .adm-table .num { white-space: normal; }
+  .adm-table .adm-actions { flex-wrap: wrap; justify-content: stretch; width: 100%; }
+  .adm-table .adm-actions .btn, .adm-table td > .btn { flex: 1 1 auto; width: 100%; }
+  .adm-table tr td:has(.adm-actions), .adm-table tr td:has(> .btn) { display: block; }
+  /* the table inside a plan card stays inside the card */
+  .adm-table--in { border-top: 0; margin-top: 0.6rem; }
+  .adm-table--in tbody { gap: 0.4rem; }
+  .adm-table--in tr { background: var(--cream); border-color: var(--line); padding-inline: 0.7rem; }
+}

@@ -295,3 +295,15 @@
 .top__acts .adm-lang a { padding: 0.25rem 0.45rem; border-radius: 2px; color: var(--ink-60, #5b6472); text-decoration: none; }
 .top__acts .adm-lang a:hover { color: var(--navy); }
 .top__acts .adm-lang a[aria-current] { background: var(--navy); color: var(--cream, #f7f5f0); }
+
+/* ---------------------------------------------------------------- small phones */
+@media (max-width: 400px) {
+  .top__in { gap: 0.5rem; }
+  .top .brand__sub { display: none; } /* "REM Invest" is in the page heading */
+  .top__acts { gap: 0.4rem; min-width: 0; }
+  .top__me { display: none; } /* Profile is in the bottom tab bar */
+  .top__acts .adm-lang a { padding-inline: 0.35rem; }
+  .top__out { padding-inline: 0.6rem; }
+  .inv-tabs a { padding-inline: 0.1rem; font-size: 0.65rem; min-width: 0; }
+  .inv-tabs__in { gap: 0; }
+}
